@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jayant Sahu — AI & Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Jayant Sahu — AI & Full-Stack Developer from India building local AI systems, desktop tools, and web experiences." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      overflow-x: hidden;
+    }
+    .nav-link.active {
+      background-color: #111111;
+      color: #FFFFFF;
+    }
+    .dot-indicator.active {
+      width: 6px;
+      height: 6px;
+      background-color: #111111;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-black selection:text-white">
+
+  <!-- Top Navbar -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md px-6 md:px-12">
+    <div class="max-w-[1440px] mx-auto h-20 flex items-center justify-between border-b border-black/15">
+      <a href="#home" class="text-xs font-medium tracking-[0.28em] uppercase">
+        Jayant Sahu
+      </a>
+
+      <nav class="hidden md:flex items-center gap-2">
+        <a href="#home" class="nav-link active px-5 py-2 rounded-full text-xs font-medium transition-all" data-section="home">Home</a>
+        <a href="#about" class="nav-link px-5 py-2 rounded-full text-xs font-medium text-neutral-600 hover:text-black transition-all" data-section="about">About</a>
+        <a href="#work" class="nav-link px-5 py-2 rounded-full text-xs font-medium text-neutral-600 hover:text-black transition-all" data-section="work">Work</a>
+        <a href="#skills" class="nav-link px-5 py-2 rounded-full text-xs font-medium text-neutral-600 hover:text-black transition-all" data-section="skills">Skills</a>
+        <a href="#contact" class="nav-link px-5 py-2 rounded-full text-xs font-medium text-neutral-600 hover:text-black transition-all" data-section="contact">Contact</a>
+      </nav>
+
+      <a href="mailto:jayantsahu99999@gmail.com" class="w-9 h-9 rounded-full border border-black/15 flex items-center justify-center hover:bg-black hover:text-white transition" title="Email Jayant">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- Right-Edge Vertical Dot Indicator -->
+  <div class="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-3">
+    <div class="w-[1px] h-10 bg-black/20 mb-1"></div>
+    <span class="dot-indicator active w-1 h-1 rounded-full bg-black/30 transition-all" data-dot="home"></span>
+    <span class="dot-indicator w-1 h-1 rounded-full bg-black/30 transition-all" data-dot="about"></span>
+    <span class="dot-indicator w-1 h-1 rounded-full bg-black/30 transition-all" data-dot="work"></span>
+    <span class="dot-indicator w-1 h-1 rounded-full bg-black/30 transition-all" data-dot="skills"></span>
+    <span class="dot-indicator w-1 h-1 rounded-full bg-black/30 transition-all" data-dot="contact"></span>
+  </div>
+
+  <!-- Static Model Figure (Desktop & Tablet, fixed in place) -->
+  <div id="figure-wrapper" class="hidden md:flex fixed bottom-0 right-2 lg:right-10 z-0 pointer-events-none items-end justify-end">
+    <canvas id="model-canvas" class="h-[80vh] lg:h-[88vh] w-auto object-contain"></canvas>
+  </div>
+
+  <!-- Fallback Picker (Only appears if no portrait file is found) -->
+  <div id="upload-fallback" class="hidden fixed bottom-10 right-10 z-30 bg-white border-2 border-dashed border-black/25 rounded-2xl p-6 max-w-xs text-center shadow-lg">
+    <p class="text-xs font-semibold mb-1">Portrait image not found</p>
+    <p class="text-[11px] text-neutral-500 mb-4">
+      Place <code>jayant-mockup.png</code> next to <code>index.html</code>, or select it below:
+    </p>
+    <label class="inline-block cursor-pointer bg-[#111111] text-white text-xs font-medium px-4 py-2.5 rounded-full hover:bg-neutral-800 transition">
+      Select Image
+      <input id="file-input" type="file" accept="image/*" class="hidden" />
+    </label>
+  </div>
+
+  <!-- Main Scroll Content -->
+  <main class="relative z-10 px-6 md:px-12 max-w-[1440px] mx-auto">
+
+    <!-- HOME -->
+    <section id="home" class="min-h-screen flex flex-col justify-center pt-24 pb-12 relative">
+      <div class="max-w-md lg:max-w-lg">
+        <!-- Mobile Portrait Card -->
+        <canvas id="mobile-canvas" class="hidden md:!hidden w-36 h-auto rounded-2xl border border-black/10 mb-6 bg-white shadow-sm"></canvas>
+
+        <p class="text-[11px] uppercase tracking-[0.22em] text-neutral-500 font-medium mb-6">
+          AI & Full-Stack Developer · Haldwani, India
+        </p>
+        <h1 class="text-6xl sm:text-7xl lg:text-[5.5rem] font-bold tracking-[-0.04em] leading-[0.95] mb-6">
+          Jayant<br>Sahu
+        </h1>
+        <p class="text-neutral-600 text-lg md:text-xl leading-relaxed mb-10 max-w-sm">
+          Building local AI systems, desktop tools, and digital experiences that matter.
+        </p>
+        <div class="flex items-center gap-6">
+          <a href="#work" class="inline-flex items-center gap-3 bg-[#111111] hover:bg-neutral-800 text-white text-xs font-medium px-6 py-4 rounded-full transition">
+            Explore My Work
+            <span>→</span>
+          </a>
+          <a href="#contact" class="text-xs font-medium pb-1 border-b border-black/40 hover:border-black transition">
+            Contact Me
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll to explore -->
+      <div class="hidden md:flex absolute bottom-8 left-0 items-center gap-4 text-neutral-500">
+        <div class="w-5 h-8 rounded-full border border-neutral-400 flex justify-center pt-1.5">
+          <div class="w-0.5 h-1.5 bg-neutral-600 rounded-full animate-bounce"></div>
+        </div>
+        <div class="w-[1px] h-6 bg-neutral-300"></div>
+        <span class="text-xs tracking-wide">Scroll to explore</span>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="min-h-screen flex items-center py-24">
+      <div class="max-w-md lg:max-w-lg">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-neutral-500 mb-4">About</p>
+        <h2 class="text-4xl lg:text-5xl font-bold tracking-tight leading-[1.08] mb-6">
+          Engineering practical AI, software & hardware.
+        </h2>
+        <p class="text-neutral-600 leading-relaxed mb-10">
+          Based in Haldwani, Nainital, I’m an AI & tech enthusiast focused on full-stack development, Agentic AI, and DSA—currently building <strong>JALVANI</strong> for SIH 2026 alongside privacy-first desktop apps and embedded hardware projects.
+        </p>
+        <div class="grid grid-cols-3 gap-6 border-t border-black/10 pt-8">
+          <div>
+            <div class="text-3xl font-bold tracking-tight count-up" data-target="8">0</div>
+            <div class="text-xs text-neutral-500 mt-1">Public repositories</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold tracking-tight count-up" data-target="15">0</div>
+            <div class="text-xs text-neutral-500 mt-1">Languages & tools</div>
+          </div>
+          <div>
+            <div class="text-3xl font-bold tracking-tight">SIH ’26</div>
+            <div class="text-xs text-neutral-500 mt-1">Building JALVANI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="min-h-screen flex items-center py-24">
+      <div class="w-full max-w-md lg:max-w-lg">
+        <div class="mb-8">
+          <p class="text-[11px] uppercase tracking-[0.22em] text-neutral-500 mb-3">Selected Work</p>
+          <h2 class="text-3xl lg:text-4xl font-bold tracking-tight">Built & shipped on GitHub</h2>
+        </div>
+
+        <div class="space-y-3.5">
+          <!-- Heisenberg_AI -->
+          <a href="https://github.com/jayant2k07/Heisenberg_AI" target="_blank" rel="noopener noreferrer"
+             class="group block p-5 rounded-2xl border border-black/10 hover:bg-[#111111] hover:text-white transition">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-semibold text-base mb-1">Heisenberg AI</div>
+                <p class="text-xs text-neutral-600 group-hover:text-neutral-300 leading-relaxed mb-3">
+                  Offline, GPU-accelerated voice & text AI assistant powered by Mistral 7B via Ollama, CUDA Whisper STT, Piper TTS, and a Tkinter + REST API desktop panel.
+                </p>
+                <div class="text-[11px] font-medium text-neutral-400">
+                  Python · Ollama · faster-whisper · Piper TTS
+                </div>
+              </div>
+              <span class="text-lg group-hover:translate-x-1 transition shrink-0">↗</span>
+            </div>
+          </a>
+
+          <!-- Daily-Diary -->
+          <a href="https://github.com/jayant2k07/Daily-Diary" target="_blank" rel="noopener noreferrer"
+             class="group block p-5 rounded-2xl border border-black/10 hover:bg-[#111111] hover:text-white transition">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-semibold text-base mb-1">Daily Diary</div>
+                <p class="text-xs text-neutral-600 group-hover:text-neutral-300 leading-relaxed mb-3">
+                  Dark-themed desktop journaling app inspired by Day One with multiple journals, SQLite FTS5 full-text search, mood/tag tracking, and writing streaks.
+                </p>
+                <div class="text-[11px] font-medium text-neutral-400">
+                  Python · PySide6 · SQLite FTS5
+                </div>
+              </div>
+              <span class="text-lg group-hover:translate-x-1 transition shrink-0">↗</span>
+            </div>
+          </a>
+
+          <!-- Virtual-switch -->
+          <a href="https://github.com/jayant2k07/Virtual-switch" target="_blank" rel="noopener noreferrer"
+             class="group block p-5 rounded-2xl border border-black/10 hover:bg-[#111111] hover:text-white transition">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-semibold text-base mb-1">Virtual Switch</div>
+                <p class="text-xs text-neutral-600 group-hover:text-neutral-300 leading-relaxed mb-3">
+                  Hardware-software desktop controller that toggles an LED or relay remotely on an Arduino Uno Mini over serial communication.
+                </p>
+                <div class="text-[11px] font-medium text-neutral-400">
+                  Python · Arduino Uno · Serial GUI
+                </div>
+              </div>
+              <span class="text-lg group-hover:translate-x-1 transition shrink-0">↗</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="mt-6">
+          <a href="https://github.com/jayant2k07?tab=repositories" target="_blank" rel="noopener noreferrer"
+             class="inline-flex items-center gap-2 text-xs font-medium pb-1 border-b border-black/30 hover:border-black transition">
+            View all 8 repositories on GitHub ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="min-h-screen flex items-center py-24">
+      <div class="max-w-md lg:max-w-lg">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-neutral-500 mb-6">Skills & Stack</p>
+        <ul class="text-4xl lg:text-5xl font-bold tracking-tight space-y-4 mb-10">
+          <li class="hover:translate-x-2 transition cursor-default">AI & Local LLMs</li>
+          <li class="hover:translate-x-2 transition cursor-default">Full-Stack & UI</li>
+          <li class="hover:translate-x-2 transition cursor-default">Systems & Hardware</li>
+        </ul>
+        <div class="space-y-3 text-xs text-neutral-600 leading-relaxed border-t border-black/10 pt-6">
+          <p><strong class="text-black">Languages & Web:</strong> Python, C, C++, HTML5, CSS3, JavaScript, MySQL, SQL Server</p>
+          <p><strong class="text-black">AI & Data:</strong> PyTorch, TensorFlow, scikit-learn, NumPy, Pandas, SciPy, MLflow, Plotly</p>
+          <p><strong class="text-black">Design & Hardware:</strong> Figma, Blender, Photoshop, Premiere Pro, Arduino</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="min-h-[85vh] flex items-center py-24">
+      <div class="max-w-md lg:max-w-lg">
+        <p class="text-[11px] uppercase tracking-[0.22em] text-neutral-500 mb-4">Contact</p>
+        <h2 class="text-5xl lg:text-6xl font-bold tracking-tight leading-[1.02] mb-4">
+          Let’s build something great.
+        </h2>
+        <p class="text-sm text-neutral-500 mb-8">
+          Open to collaborating on full-stack apps, AI integrations, and hackathons.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="mailto:jayantsahu99999@gmail.com" class="bg-[#111111] text-white text-xs font-medium px-6 py-3.5 rounded-full hover:bg-neutral-800 transition">
+            jayantsahu99999@gmail.com
+          </a>
+          <a href="https://github.com/jayant2k07" target="_blank" rel="noopener noreferrer" class="border border-black/15 text-xs font-medium px-6 py-3.5 rounded-full hover:bg-black/5 transition">
+            GitHub ↗
+          </a>
+          <a href="https://www.linkedin.com/in/jayant-sahu-32489a380/" target="_blank" rel="noopener noreferrer" class="border border-black/15 text-xs font-medium px-6 py-3.5 rounded-full hover:bg-black/5 transition">
+            LinkedIn ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const canvas = document.getElementById('model-canvas');
+    const ctx = canvas.getContext('2d');
+    const mobileCanvas = document.getElementById('mobile-canvas');
+    const mobileCtx = mobileCanvas.getContext('2d');
+    const fallbackBox = document.getElementById('upload-fallback');
+    const fileInput = document.getElementById('file-input');
+
+    function drawPortrait(imageObj, saveToCache = false) {
+      if (imageObj.width > imageObj.height * 1.25) {
+        const sx = imageObj.width * 0.49;
+        const sy = imageObj.height * 0.092;
+        const sw = imageObj.width * 0.48;
+        const sh = imageObj.height * 0.908;
+
+        canvas.width = sw;
+        canvas.height = sh;
+        ctx.drawImage(imageObj, sx, sy, sw, sh, 0, 0, sw, sh);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(sw * 0.94, sh * 0.35, sw * 0.06, sh * 0.30);
+      } else {
+        canvas.width = imageObj.width;
+        canvas.height = imageObj.height;
+        ctx.drawImage(imageObj, 0, 0);
+      }
+
+      // Render cropped portrait card on mobile view
+      const cropH = Math.min(canvas.height, canvas.width * 1.05);
+      mobileCanvas.width = canvas.width;
+      mobileCanvas.height = cropH;
+      mobileCtx.drawImage(canvas, 0, 0, canvas.width, cropH, 0, 0, canvas.width, cropH);
+      mobileCanvas.classList.remove('hidden');
+
+      fallbackBox.classList.add('hidden');
+
+      if (saveToCache) {
+        try {
+          localStorage.setItem('jayant_portrait_cache', canvas.toDataURL('image/webp', 0.9));
+        } catch (e) {}
+      }
+    }
+
+    // Automatically try common filenames/extensions in the repo
+    const candidates = [
+      './jayant-mockup.png',
+      './jayant-figure.png',
+      './jayant-mockup.jpg',
+      './jayant-mockup.jpeg',
+      './jayant-mockup.webp'
+    ];
+
+    function tryLoadImage(index = 0) {
+      if (index >= candidates.length) {
+        const cached = localStorage.getItem('jayant_portrait_cache');
+        if (cached) {
+          const cachedImg = new Image();
+          cachedImg.onload = () => drawPortrait(cachedImg, false);
+          cachedImg.src = cached;
+        } else {
+          fallbackBox.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const testImg = new Image();
+      testImg.onload = () => drawPortrait(testImg, false);
+      testImg.onerror = () => tryLoadImage(index + 1);
+      testImg.src = candidates[index];
+    }
+
+    tryLoadImage();
+
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const pickedImg = new Image();
+        pickedImg.onload = () => drawPortrait(pickedImg, true);
+        pickedImg.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // Active nav & right-edge dots on scroll
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const dots = document.querySelectorAll('.dot-indicator');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach(l => l.classList.toggle('active', l.dataset.section === id));
+          dots.forEach(d => d.classList.toggle('active', d.dataset.dot === id));
+        }
+      });
+    }, { threshold: 0.45 });
+
+    sections.forEach(s => observer.observe(s));
+
+    // Stat count-up
+    const counters = document.querySelectorAll('.count-up');
+    const countObserver = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = +el.dataset.target;
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 25));
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            el.textContent = target;
+            clearInterval(timer);
+          } else {
+            el.textContent = current;
+          }
+        }, 30);
+        obs.unobserve(el);
+      });
+    }, { threshold: 0.6 });
+
+    counters.forEach(c => countObserver.observe(c));
+  </script>
+</body>
+</html>
